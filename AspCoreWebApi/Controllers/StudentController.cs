@@ -124,5 +124,17 @@ namespace AspCoreWebApi.Controllers
 
             return NoContent();
         }
+        [HttpDelete("{id:int}")]
+        public IActionResult DeleteStudent(int id)
+        {
+            var student = studentRepository.GetById(id);
+
+            if (student == null)
+                return NotFound();
+
+            studentRepository.Delete(student);
+
+            return NoContent();
+        }
     }
 }
